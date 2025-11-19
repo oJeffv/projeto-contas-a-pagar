@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Controle de Despesas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+            <h2>Controle</h2>
+        </div>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html" class="active">
+                        <span class="material-icons">dashboard</span>
+                        Painel
+                    </a>
+                </li>
+                <li>
+                    <a href="despesas.html">
+                        <span class="material-icons">receipt_long</span>
+                        Minhas Despesas
+                    </a>
+                </li>
+                <li>
+                    <a href="categorias.html">
+                        <span class="material-icons">category</span>
+                        Categorias
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        
+        <header class="main-header">
+            <div class="header-title">
+                <h1>Controle de Despesas</h1>
+                <p>Gerencie suas contas de casa</p>
+            </div>
+            <a href="login.html" id="logout-link" class="logout-link">
+                <span class="material-icons">logout</span>
+                Sair
+            </a>
+        </header>
+
+        <div class="content-container">
+
+            <div class="welcome-banner">
+                <h3 id="welcome-message">Olá, aqui está a sua gestão financeira!</h3>
+            </div>
+
+            <div class="section-header-icon">
+                <div class="section-header">
+                    <h2>Minhas Despesas</h2>
+                    <p>Controle suas contas de casa de forma simples e prática</p>
+                </div>
+                <div class="header-icon-container">
+                    <span class="material-icons">home</span>
+                </div>
+            </div>
+            
+            <section class="summary-cards">
+                
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h3>Total do Mês</h3>
+                        <span class="material-icons icon-bg-gray">attach_money</span>
+                    </div>
+                    <p class="summary-value">R$ 2.219,30</p>
+                    <p class="summary-subtitle">8 despesas no total</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 52%;"></div>
+                    </div>
+                    <p class="summary-footer">52% já pago</p>
+                </div>
+
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h3>A Pagar</h3>
+                        <span class="material-icons icon-bg-yellow">schedule</span>
+                    </div>
+                    <p class="summary-value">R$ 1.000,40</p>
+                    <p class="summary-subtitle">4 contas pendentes</p>
+                    <div class="summary-alert">
+                        <span class="material-icons">info</span>
+                        Fique atento aos vencimentos
+                    </div>
+                </div>
+
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h3>Atrasadas</h3>
+                        <span class="material-icons icon-bg-red">warning</span>
+                    </div>
+                    <p class="summary-value">R$ 68,90</p>
+                    <p class="summary-subtitle">1 conta atrasada</p>
+                    <div class="summary-alert error">
+                        <span class="material-icons">error</span>
+                        Pague o quanto antes!
+                    </div>
+                </div>
+
+                <div class="card summary-card">
+                    <div class="card-header">
+                        <h3>Já Pagas</h3>
+                        <span class="material-icons icon-bg-green">check_circle</span>
+                    </div>
+                    <p class="summary-value">R$ 1.150,00</p>
+                    <p class="summary-subtitle">3 contas quitadas</p>
+                    <div class="summary-alert success">
+                        <span class="material-icons">check</span>
+                        Continue assim!
+                    </div>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="card chart-card">
+                    <h3>Status das Contas</h3>
+                    <p>Como estão suas contas este mês</p>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div><span class="dot yellow"></span> A Pagar</div>
+                        <div><span class="dot red"></span> Atrasadas</div>
+                        <div><span class="dot green"></span> Pagas</div>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Gastos por Categoria</h3>
+                    <p>Onde você está gastando mais</p>
+                    <div class="chart-container">
+                        <canvas id="gastosChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="alerts-section">
+                <div class="card alert-card warning">
+                    <h4>Vencimentos Próximos</h4>
+                    <p>Contas que vencem nos próximos 7 dias</p>
+                    <div class="alert-item">
+                        <div class="icon-bg-small yellow">
+                            <span class="material-icons">bolt</span>
+                        </div>
+                        <div class="alert-info">
+                            <strong>Gás</strong>
+                            <span>Botijão de 13kg</span>
+                        </div>
+                        <div class="alert-value">
+                            <strong>R$ 95,00</strong>
+                            <span>5 dias</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card alert-card danger">
+                    <h4>Atenção Necessária</h4>
+                    <p>Contas atrasadas que precisam ser pagas</p>
+                    <div class="alert-item">
+                        <div class="icon-bg-small red">
+                            <span class="material-icons">water_drop</span>
+                        </div>
+                        <div class="alert-info">
+                            <strong>Conta de Água</strong>
+                            <span>SABESP - Outubro</span>
+                        </div>
+                        <div class="alert-value error">
+                            <strong>R$ 68,90</strong>
+                            <span>11 dias atrasado</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="expenses-section">
+                <h3>Todas as Despesas</h3>
+                <p>Lista completa das suas contas do mês</p>
+
+                <div class="tabs">
+                    <button class="tab-button active" data-status="todas">Todas (8)</button>
+                    <button class="tab-button" data-status="apagar">A Pagar (4)</button>
+                    <button class="tab-button" data-status="atrasada">Atrasadas (1)</button>
+                    <button class="tab-button" data-status="paga">Pagas (3)</button>
+                </div>
+
+                <div class="expense-list">
+                    <div class="card expense-item" data-status="apagar">
+                        <div class="icon-bg-small purple"><span class="material-icons">bolt</span></div>
+                        <div class="expense-info">
+                            <strong>Conta de Luz</strong> <span class="tag apagar">A pagar</span>
+                            <p>Energia elétrica - Outubro</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 24/10/2025
+                                <span class="tag category">Utilidades</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 185,50</div>
+                    </div>
+                    
+                    <div class="card expense-item" data-status="atrasada">
+                        <div class="icon-bg-small purple"><span class="material-icons">water_drop</span></div>
+                        <div class="expense-info">
+                            <strong>Conta de Água</strong> <span class="tag atrasada">Atrasada</span>
+                            <p>SABESP - Outubro</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 19/10/2025
+                                <span class="tag category">Utilidades</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 68,90</div>
+                    </div>
+
+                    <div class="card expense-item" data-status="apagar">
+                        <div class="icon-bg-small purple"><span class="material-icons">wifi</span></div>
+                        <div class="expense-info">
+                            <strong>Internet</strong> <span class="tag apagar">A pagar</span>
+                            <p>Banda larga 200MB</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 27/10/2025
+                                <span class="tag category">Comunicação</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 99,90</div>
+                    </div>
+                    
+                    <div class="card expense-item" data-status="paga">
+                        <div class="icon-bg-small purple"><span class="material-icons">school</span></div>
+                        <div class="expense-info">
+                            <strong>Escola</strong> <span class="tag paga">Paga</span>
+                            <p>Mensalidade escolar - Outubro</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 09/10/2025
+                                <span class="tag category">Educação</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 450,00</div>
+                    </div>
+
+                    <div class="card expense-item" data-status="apagar">
+                        <div class="icon-bg-small purple"><span class="material-icons">shopping_cart</span></div>
+                        <div class="expense-info">
+                            <strong>Mercado</strong> <span class="tag apagar">A pagar</span>
+                            <p>Compras do mês</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 29/10/2025
+                                <span class="tag category">Alimentação</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 620,00</div>
+                    </div>
+                    
+                    <div class="card expense-item" data-status="paga">
+                        <div class="icon-bg-small purple"><span class="material-icons">night_shelter</span></div>
+                        <div class="expense-info">
+                            <strong>Condomínio</strong> <span class="tag paga">Paga</span>
+                            <p>Taxa condominial - Outubro</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 14/10/2025
+                                <span class="tag category">Moradia</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 320,00</div>
+                    </div>
+
+                    <div class="card expense-item" data-status="apagar">
+                        <div class="icon-bg-small purple"><span class="material-icons">bolt</span></div>
+                        <div class="expense-info">
+                            <strong>Gás</strong> <span class="tag apagar">A pagar</span>
+                            <p>Botijão de gás 13kg</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 04/11/2025
+                                <span class="tag category">Utilidades</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 95,00</div>
+                    </div>
+
+                    <div class="card expense-item" data-status="paga">
+                        <div class="icon-bg-small purple"><span class="material-icons">schedule</span></div>
+                        <div class="expense-info">
+                            <strong>Plano de Saúde</strong> <span class="tag paga">Paga</span>
+                            <p>Mensalidade outubro</p>
+                            <span class="expense-footer">
+                                <span class="material-icons">calendar_today</span> Vencimento: 11/10/2025
+                                <span class="tag category">Saúde</span>
+                            </span>
+                        </div>
+                        <div class="expense-value">R$ 380,00</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

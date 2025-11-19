@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Controle de Despesas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="icon-container">
+                <span class="material-icons">
+                    account_balance_wallet
+                </span>
+            </div>
+
+            <h1>Controle de Despesas</h1>
+            <p class="subtitle">Organize as contas da sua casa de forma simples</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <p id="error-message"></p>
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <hr>
+
+            <p class="signup-link">
+                Não tem conta? <a href="cadastro.html"><strong>Cadastre-se aqui</strong></a>
+            </p>
+
+            <p class="footer-text">
+                Sistema de controle pessoal de despesas domésticas
+            </p>
+
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Despesas - Controle de Despesas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+            <h2>Controle</h2>
+        </div>
+        
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <span class="material-icons">dashboard</span>
+                        Painel
+                    </a>
+                </li>
+                <li>
+                    <a href="despesas.html" class="active"> 
+                        <span class="material-icons">receipt_long</span>
+                        Minhas Despesas
+                    </a>
+                </li>
+                <li>
+                    <a href="categorias.html">
+                        <span class="material-icons">category</span>
+                        Categorias
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        
+        <header class="main-header">
+            <div class="header-title">
+                <h1>Controle de Despesas</h1>
+                <p>Gerencie suas contas de casa</p>
+            </div>
+            <a href="login.html" id="logout-link" class="logout-link">
+                <span class="material-icons">logout</span>
+                Sair
+            </a>
+        </header>
+
+        <div class="content-container">
+
+            <div class="page-header">
+                <div>
+                    <h2>Minhas Despesas</h2>
+                    <p>Registre e acompanhe suas contas de casa</p>
+                </div>
+                <button id="open-modal-btn" class="button-primary">
+                    <span class="material-icons">add</span>
+                    Nova Despesa
+                </button>
+            </div>
+
+            <section id="expense-list-container" class="expense-list-page">
+                
+                <div class="card expense-item-full" data-status="paga">
+                    <div class="item-main-info">
+                        <div class="icon-bg-small purple"><span class="material-icons">bolt</span></div>
+                        <div class="expense-info">
+                            <strong>Conta de Luz</strong> <span class="tag paga">Paga</span>
+                            <p>Energia elétrica - Outubro</p>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <span><strong>R$ 185,50</strong></span>
+                        <span><span class="material-icons">calendar_today</span> Vence em: 24/10/2025</span>
+                        <span><span class="tag category">Utilidades</span></span>
+                    </div>
+                    <div class="expense-actions">
+                        <div class="paid-info">
+                            <span class="material-icons">check_circle</span>
+                            Pago em: 30/10/2025
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card expense-item-full" data-status="atrasada">
+                    <div class="item-main-info">
+                        <div class="icon-bg-small purple"><span class="material-icons">water_drop</span></div>
+                        <div class="expense-info">
+                            <strong>Conta de Água</strong> <span class="tag atrasada">Atrasada</span>
+                            <p>SABESP - Outubro</p>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <span><strong>R$ 68,90</strong></span>
+                        <span><span class="material-icons">calendar_today</span> Vence em: 19/10/2025</span>
+                        <span><span class="tag category">Utilidades</span></span>
+                    </div>
+                    <div class="expense-actions">
+                        <div class="paid-info" style="display: none;">
+                            <span class="material-icons">check_circle</span>
+                            Pago em: 30/10/2025
+                        </div>
+                        <button class="mark-as-paid-btn">
+                            <span class="material-icons">check_circle_outline</span>
+                            Marcar como Paga
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card expense-item-full" data-status="apagar">
+                    <div class="item-main-info">
+                        <div class="icon-bg-small purple"><span class="material-icons">wifi</span></div>
+                        <div class="expense-info">
+                            <strong>Internet</strong> <span class="tag apagar">A pagar</span>
+                            <p>Banda larga 200MB</p>
+                        </div>
+                    </div>
+                    <div class="item-details">
+                        <span><strong>R$ 99,90</strong></span>
+                        <span><span class="material-icons">calendar_today</span> Vence em: 27/10/2025</span>
+                        <span><span class="tag category">Comunicação</span></span>
+                    </div>
+                    <div class="expense-actions">
+                        <div class="paid-info" style="display: none;">
+                            <span class="material-icons">check_circle</span>
+                            Pago em: 30/10/2025
+                        </div>
+                        <button class="mark-as-paid-btn">
+                            <span class="material-icons">check_circle_outline</span>
+                            Marcar como Paga
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <span id="close-modal-btn" class="material-icons close-modal">close</span>
+            
+            <h3>Registrar Nova Despesa</h3>
+            <p>Adicione uma nova conta ou gasto que você precisa pagar</p>
+
+            <form id="new-expense-form">
+                <div class="input-group">
+                    <label for="expense-name">Nome da Despesa</label>
+                    <input type="text" id="expense-name" placeholder="Ex: Conta de luz, Mercado, etc." required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="expense-desc">Descrição (opcional)</label>
+                    <input type="text" id="expense-desc" placeholder="Ex: Conta do mês de outubro">
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="expense-value">Valor (R$)</label>
+                        <input type="number" id="expense-value" placeholder="0.00" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="expense-date">Data de Vencimento</label>
+                        <input type="text" id="expense-date" placeholder="dd/mm/aaaa" maxlength="10" required>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="expense-category">Categoria</label>
+                    <select id="expense-category" required>
+                        <option value="" disabled selected>Selecione a categoria da despesa</option>
+                        <option value="utilidades">Utilidades (Luz, Água, Gás)</option>
+                        <option value="comunicacao">Comunicação (Internet, Telefone)</option>
+                        <option value="educacao">Educação (Escola, Cursos)</option>
+                        <option value="alimentacao">Alimentação (Mercado, Feira)</option>
+                        <option value="moradia">Moradia (Aluguel, Condomínio)</option>
+                        <option value="saude">Saúde (Plano, Farmácia)</option>
+                        <option value="transporte">Transporte (Combustível, Estacionamento)</option>
+                        <option value="lazer">Lazer (Streaming, Entretenimento)</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancel-modal-btn" class="button-secondary">Cancelar</button>
+                    <button type="submit" class="button-primary">Registrar Despesa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast-notification">
+        <span class="material-icons">check_circle</span>
+        <span id="toast-message">Despesa marcada como paga!</span>
+    </div>
+
+
+    <script src="despesas.js"></script>
+</body>
+</html>

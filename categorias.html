@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias - Controle de Despesas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">
+                <span class="material-icons">account_balance_wallet</span>
+            </div>
+            <h2>Controle</h2>
+        </div>
+        
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <span class="material-icons">dashboard</span>
+                        Painel
+                    </a>
+                </li>
+                <li>
+                    <a href="despesas.html"> 
+                        <span class="material-icons">receipt_long</span>
+                        Minhas Despesas
+                    </a>
+                </li>
+                <li>
+                    <a href="categorias.html" class="active">
+                        <span class="material-icons">category</span>
+                        Categorias
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        
+        <header class="main-header">
+            <div class="header-title">
+                <h1>Controle de Despesas</h1>
+                <p>Gerencie suas contas de casa</p>
+            </div>
+            <a href="login.html" id="logout-link" class="logout-link">
+                <span class="material-icons">logout</span>
+                Sair
+            </a>
+        </header>
+
+        <div class="content-container">
+
+            <div class="page-header-simple">
+                <h2>Categorias de Despesas</h2>
+                <p>Organize suas contas por tipo de gasto</p>
+            </div>
+
+            <div class="card total-summary-card">
+                <div class="total-summary-info">
+                    <p class="total-summary-label">Gasto Total do Mês</p>
+                    <p class="total-summary-value">R$ 2.219,30</p>
+                    <p class="total-summary-desc">Distribuído em 6 categorias ativas</p>
+                </div>
+                <div class="total-summary-icon">
+                    <span class="material-icons">monetization_on</span>
+                </div>
+            </div>
+
+            <section class="category-grid">
+                
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small purple"><span class="material-icons">bolt</span></div>
+                        <span class="percentage-tag yellow">15.2%</span>
+                    </div>
+                    <h3>Utilidades</h3>
+                    <p>Contas básicas da casa</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 349,40</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 15.2%; background: #ffc107;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Conta de luz</span>
+                            <span class="example-tag">Conta de água</span>
+                            <span class="example-tag">Gás</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small green"><span class="material-icons">shopping_cart</span></div>
+                        <span class="percentage-tag green">27.0%</span>
+                    </div>
+                    <h3>Alimentação</h3>
+                    <p>Compras de mercado e alimentação</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 620,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 27%; background: #1e874a;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Supermercado</span>
+                            <span class="example-tag">Feira</span>
+                            <span class="example-tag">Padaria</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small blue"><span class="material-icons">night_shelter</span></div>
+                        <span class="percentage-tag blue">13.9%</span>
+                    </div>
+                    <h3>Moradia</h3>
+                    <p>Despesas relacionadas à moradia</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 320,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 13.9%; background: #007bff;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Aluguel</span>
+                            <span class="example-tag">Condomínio</span>
+                            <span class="example-tag">IPTU</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small purple"><span class="material-icons">school</span></div>
+                        <span class="percentage-tag purple">19.8%</span>
+                    </div>
+                    <h3>Educação</h3>
+                    <p>Investimento em educação</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 450,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 19.8%; background: #8a2be2;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Mensalidade escolar</span>
+                            <span class="example-tag">Material escolar</span>
+                            <span class="example-tag">Cursos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small blue"><span class="material-icons">wifi</span></div>
+                        <span class="percentage-tag blue">4.3%</span>
+                    </div>
+                    <h3>Comunicação</h3>
+                    <p>Serviços de comunicação</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 99,90</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 4.3%; background: #007bff;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Internet</span>
+                            <span class="example-tag">Telefone</span>
+                            <span class="example-tag">TV a cabo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small red"><span class="material-icons">favorite</span></div>
+                        <span class="percentage-tag red">16.5%</span>
+                    </div>
+                    <h3>Saúde</h3>
+                    <p>Cuidados com a saúde</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 380,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 16.5%; background: #d93025;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Plano de saúde</span>
+                            <span class="example-tag">Farmácia</span>
+                            <span class="example-tag">Consultas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small orange"><span class="material-icons">directions_car</span></div>
+                        <span class="percentage-tag">0.0%</span>
+                    </div>
+                    <h3>Transporte</h3>
+                    <p>Despesas com locomoção</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 0,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 0%;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Combustível</span>
+                            <span class="example-tag">Transporte público</span>
+                            <span class="example-tag">Estacionamento</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small pink"><span class="material-icons">celebration</span></div>
+                        <span class="percentage-tag">0.0%</span>
+                    </div>
+                    <h3>Lazer</h3>
+                    <p>Entretenimento e diversão</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 0,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 0%;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Streaming (Netflix, Spotify)</span>
+                            <span class="example-tag">Cinema</span>
+                            <span class="example-tag">Passeios</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card category-summary-card">
+                    <div class="category-card-header">
+                        <div class="icon-bg-small gray"><span class="material-icons">more_horiz</span></div>
+                        <span class="percentage-tag">0.0%</span>
+                    </div>
+                    <h3>Outros</h3>
+                    <p>Outras despesas diversas</p>
+                    <div class="category-card-value">
+                        <span>Gasto este mês</span>
+                        <strong>R$ 0,00</strong>
+                    </div>
+                    <div class="progress-bar"><div class="progress" style="width: 0%;"></div></div>
+                    <div class="category-card-examples">
+                        <p>Exemplos:</p>
+                        <div>
+                            <span class="example-tag">Despesas variadas</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <div class="card tips-card">
+                <h4><span class="material-icons">auto_awesome</span> Dicas para Organizar suas Despesas</h4>
+                <ul>
+                    <li>Sempre categorize suas despesas para ter uma visão clara de onde está gastando mais</li>
+                    <li>Revise suas categorias mensalmente para identificar oportunidades de economia</li>
+                    <li>Mantenha um registro de todas as despesas, mesmo as pequenas</li>
+                    <li>Use as categorias para criar um orçamento mensal para cada tipo de gasto</li>
+                </ul>
+            </div>
+
+        </div> 
+        
+        <footer class="main-footer">
+            <div class="footer-info">
+                <div class="logo-icon">
+                    <span class="material-icons">account_balance_wallet</span>
+                </div>
+                <div>
+                    <strong>Controle de Despesas Pessoais</strong>
+                    <span>Organize as contas da sua casa com facilidade</span>
+                </div>
+            </div>
+            <div class="footer-credits">
+                <strong>Feito por Antonio Jefferson</strong>
+                <span>© 2025 - Todos os direitos reservados</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', () => {
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('userName');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
